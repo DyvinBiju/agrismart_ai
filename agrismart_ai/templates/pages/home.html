@@ -6,118 +6,122 @@
   {% translate "AgriSmart AI - Precision Agriculture Platform" %}
 {% endblock title %}
 {% block header_banner %}
-  <!-- Static Left-Aligned Hero Start -->
-  <section class="agrovia-hero">
-    <img class="agrovia-hero-img"
-         src="{% static 'img/hero-bg.jpg' %}"
-         alt="{% translate 'Sunlit agricultural crop field' %}" />
-    <div class="agrovia-hero-overlay"></div>
-    <div class="container agrovia-hero-content">
-      <div class="row align-items-center">
-        <div class="col-lg-8 col-xl-7 text-start">
-          <h5 class="text-white mb-3 animated slideInDown">
-            <i class="fa fa-leaf text-primary me-2"></i>{% translate "Welcome to AgriSmart AI" %}
-          </h5>
-          <h1 class="display-2 text-white mb-4 animated slideInDown">
-            {% translate "Growing Smarter for a Better Harvest" %}
-          </h1>
-          <p class="fs-5 text-light mb-5 animated slideInDown">
-            {% translate "Explainable machine learning, computer vision leaf diagnostics, live district weather, and bilingual English-Malayalam farm guidance in one unified platform." %}
-          </p>
-          <div class="d-flex flex-wrap gap-3 animated slideInDown">
-            {% if request.user.is_authenticated %}
-              <a href="{% url 'dashboard:index' %}"
-                 class="btn btn-primary btn-custom rounded-pill">
-                <i class="fa fa-gauge-high me-2"></i>{% translate "Go to Dashboard" %}
-              </a>
-              <a href="#ai-modules"
-                 class="btn btn-outline-light btn-custom rounded-pill">{% translate "Explore AI Modules" %}</a>
-            {% else %}
-              {% if ACCOUNT_ALLOW_REGISTRATION %}
-                <a href="{% url 'account_signup' %}"
-                   class="btn btn-primary btn-custom rounded-pill">
-                  <i class="fa fa-user-plus me-2"></i>{% translate "Get Started" %}
+  <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img class="w-100"
+             src="{% static 'img/carousel-1.jpg' %}"
+             alt="{% translate 'Precision farming landscape' %}" />
+        <div class="carousel-caption">
+          <div class="row h-100 align-items-center justify-content-center">
+            <div class="col-10 col-md-8">
+              <h5 class="text-white mb-3 animated slideInDown">
+                <i class="fa fa-leaf text-primary me-2"></i>{% translate "Welcome to AgriSmart AI" %}
+              </h5>
+              <h1 class="display-1 text-white mb-5 animated slideInDown">
+                {% translate "Intelligent Farming for Higher Yields" %}
+              </h1>
+              {% if request.user.is_authenticated %}
+                <a href="{% url 'dashboard:index' %}"
+                   class="btn btn-primary btn-custom rounded-pill animated slideInDown">
+                  {% translate "Open Dashboard" %}
+                </a>
+              {% else %}
+                <a href="{% url 'account_login' %}"
+                   class="btn btn-primary btn-custom rounded-pill animated slideInDown me-2">
+                  {% translate "Get Started" %}
+                </a>
+                <a href="{% url 'about' %}"
+                   class="btn btn-outline-light btn-custom rounded-pill animated slideInDown">
+                  {% translate "Learn More" %}
                 </a>
               {% endif %}
-              <a href="{% url 'account_login' %}"
-                 class="btn btn-outline-light btn-custom rounded-pill">
-                <i class="fa fa-right-to-bracket me-2"></i>{% translate "Sign In" %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img class="w-100"
+             src="{% static 'img/carousel-2.jpg' %}"
+             alt="{% translate 'Smart crop monitoring' %}" />
+        <div class="carousel-caption">
+          <div class="row h-100 align-items-center justify-content-center">
+            <div class="col-10 col-md-8">
+              <h5 class="text-white mb-3 animated slideInDown">
+                <i class="fa fa-microscope text-primary me-2"></i>{% translate "Explainable AI & Computer Vision" %}
+              </h5>
+              <h1 class="display-1 text-white mb-5 animated slideInDown">
+                {% translate "Data-Driven Decisions From Soil to Harvest" %}
+              </h1>
+              <a href="{% url 'crop_recommendation:index' %}"
+                 class="btn btn-primary btn-custom rounded-pill animated slideInDown">
+                {% translate "Explore AI Tools" %}
               </a>
-              <a href="{% url 'about' %}"
-                 class="btn btn-link text-white text-decoration-none px-2 my-auto">{% translate "Learn More" %}</a>
-            {% endif %}
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
-  <!-- Static Left-Aligned Hero End -->
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#header-carousel"
+            data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{% translate "Previous" %}</span>
+    </button>
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#header-carousel"
+            data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{% translate "Next" %}</span>
+    </button>
+  </div>
 {% endblock header_banner %}
 {% block content %}
-  <!-- About + 4-Tile Feature Grid Start -->
+  <!-- About Start -->
   <div class="container-fluid py-5">
     <div class="container py-5">
-      <div class="row g-5 align-items-stretch">
-        <div class="col-lg-4 d-none d-lg-block">
-          <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.1s">
-            <img class="img-fluid rounded w-100 h-100"
-                 style="object-fit: cover"
-                 src="{% static 'img/about-1.jpg' %}"
-                 alt="{% translate 'Agronomy field inspection' %}" />
-          </div>
-        </div>
-        <div class="col-lg-8 col-xl-5">
+      <div class="row g-5">
+        <div class="col-xl-9">
           <div class="wow fadeIn" data-wow-delay="0.1s">
             <h5 class="mb-3">
               <i class="fa fa-leaf text-primary me-2"></i>{% translate "About AgriSmart AI" %}
             </h5>
-            <h1 class="display-5 mb-4">{% translate "Rooted in Agronomy, Driven by AI" %}</h1>
-            <p class="mb-4">
-              {% translate "Designed for real-world farming workflows, AgriSmart AI combines soil nutrient intelligence, meteorological context, and transparent deep-learning diagnostics." %}
-            </p>
+            <h1 class="display-5 mb-5">{% translate "Rooted in Agronomy, Powered by Explainable AI" %}</h1>
           </div>
-          <div class="row g-3">
-            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.2s">
-              <div class="d-flex align-items-center bg-light rounded h-100 p-4">
-                <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
-                  <i class="fa fa-cloud-sun-rain fs-4"></i>
-                </div>
-                <div>
-                  <h6 class="mb-1">{% translate "Live Weather Sync" %}</h6>
-                  <small class="text-muted">{% translate "District auto-fill" %}</small>
-                </div>
+          <div class="row g-5">
+            <div class="col-lg-4">
+              <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.1s">
+                <img class="img-fluid rounded w-100 h-100"
+                     style="object-fit: cover"
+                     src="{% static 'img/about-1.jpg' %}"
+                     alt="{% translate 'Farmer inspecting crops' %}" />
               </div>
             </div>
-            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.3s">
-              <div class="d-flex align-items-center bg-light rounded h-100 p-4">
-                <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
-                  <i class="fa fa-brain fs-4"></i>
-                </div>
-                <div>
-                  <h6 class="mb-1">{% translate "Explainable XAI" %}</h6>
-                  <small class="text-muted">{% translate "SHAP & Grad-CAM" %}</small>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.4s">
-              <div class="d-flex align-items-center bg-light rounded h-100 p-4">
-                <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
-                  <i class="fa fa-clipboard-list fs-4"></i>
-                </div>
-                <div>
-                  <h6 class="mb-1">{% translate "Activity Ledger" %}</h6>
-                  <small class="text-muted">{% translate "Track farm costs" %}</small>
-                </div>
-              </div>
-            </div>
-            <div class="col-sm-6 wow fadeIn" data-wow-delay="0.5s">
-              <div class="d-flex align-items-center bg-light rounded h-100 p-4">
-                <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
-                  <i class="fa fa-language fs-4"></i>
-                </div>
-                <div>
-                  <h6 class="mb-1">{% translate "Bilingual Guidance" %}</h6>
-                  <small class="text-muted">{% translate "English & Malayalam" %}</small>
+            <div class="col-lg-8">
+              <h4 class="lh-base mb-4 wow fadeIn" data-wow-delay="0.1s">
+                {% translate "Empowering farmers and agricultural officers with transparent, localized AI insights." %}
+              </h4>
+              <p class="mb-4 wow fadeIn" data-wow-delay="0.2s">
+                {% translate "AgriSmart AI combines soil nutrient analytics, live meteorological data, deep-learning leaf disease diagnostics, harvest forecasting, and bilingual English-Malayalam guidance in one unified platform." %}
+              </p>
+              <div class="about-items-2 bg-light rounded">
+                <div class="row g-0">
+                  <div class="col-md-6 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="h-100 p-5 border-end border-bottom">
+                      <i class="fa fa-seedling fa-3x text-primary mb-3"></i>
+                      <h5>{% translate "Explainable Decisions" %}</h5>
+                      <span>{% translate "SHAP feature attributions and Grad-CAM heatmaps clarify every AI prediction." %}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 wow fadeIn" data-wow-delay="0.4s">
+                    <div class="h-100 p-5">
+                      <i class="fa fa-language fa-3x text-primary mb-3"></i>
+                      <h5>{% translate "Bilingual Agri-Support" %}</h5>
+                      <span>{% translate "Accessible agricultural knowledge in both English and Malayalam." %}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -128,54 +132,21 @@
             <img class="img-fluid rounded w-100 h-100"
                  style="object-fit: cover"
                  src="{% static 'img/about-2.jpg' %}"
-                 alt="{% translate 'Healthy soil and crops' %}" />
-          </div>
-        </div>
-      </div>
-      <!-- Platform Highlight Row -->
-      <div class="row g-4 mt-4">
-        <div class="col-md-4 wow fadeIn" data-wow-delay="0.1s">
-          <div class="bg-light rounded p-4 h-100 d-flex align-items-center justify-content-between">
-            <div>
-              <h2 class="display-6 text-primary mb-1">14</h2>
-              <h5 class="mb-1">{% translate "Kerala Districts" %}</h5>
-              <small class="text-muted">{% translate "Localized weather & soil profiles" %}</small>
-            </div>
-            <i class="fa fa-map-location-dot fa-3x text-primary opacity-75"></i>
-          </div>
-        </div>
-        <div class="col-md-4 wow fadeIn" data-wow-delay="0.2s">
-          <div class="bg-light rounded p-4 h-100 d-flex align-items-center justify-content-between">
-            <div>
-              <h2 class="display-6 text-primary mb-1">05</h2>
-              <h5 class="mb-1">{% translate "AI Advisory Tools" %}</h5>
-              <small class="text-muted">{% translate "ML, CNN vision & RAG chat" %}</small>
-            </div>
-            <i class="fa fa-microchip fa-3x text-primary opacity-75"></i>
-          </div>
-        </div>
-        <div class="col-md-4 wow fadeIn" data-wow-delay="0.3s">
-          <div class="bg-light rounded p-4 h-100 d-flex align-items-center justify-content-between">
-            <div>
-              <h2 class="display-6 text-primary mb-1">24/7</h2>
-              <h5 class="mb-1">{% translate "Command Center" %}</h5>
-              <small class="text-muted">{% translate "Activity log & prediction history" %}</small>
-            </div>
-            <i class="fa fa-tractor fa-3x text-primary opacity-75"></i>
+                 alt="{% translate 'Healthy green harvest' %}" />
           </div>
         </div>
       </div>
     </div>
   </div>
-  <!-- About + 4-Tile Feature Grid End -->
-  <!-- 5 AI Advisory Modules Start -->
-  <div id="ai-modules" class="container-fluid bg-light py-5">
+  <!-- About End -->
+  <!-- Services (5 AI Capabilities) Start -->
+  <div class="container-fluid bg-light py-5">
     <div class="container py-5">
       <div class="section-title wow fadeIn" data-wow-delay="0.1s">
         <h5 class="mb-3">
-          <i class="fa fa-leaf text-primary me-2"></i>{% translate "AI Advisory Modules" %}
+          <i class="fa fa-leaf text-primary me-2"></i>{% translate "AI Capabilities" %}
         </h5>
-        <h1 class="display-5 mb-5">{% translate "Precision Agriculture Solutions" %}</h1>
+        <h1 class="display-5 mb-5">{% translate "Five Precision Agriculture Modules" %}</h1>
       </div>
       <div class="row g-4 justify-content-center">
         <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
@@ -201,14 +172,14 @@
             <div class="position-relative overflow-hidden rounded mb-4">
               <img class="img-fluid w-100"
                    src="{% static 'img/service-5.jpg' %}"
-                   alt="{% translate 'Disease Detection' %}" />
+                   alt="{% translate 'Leaf Disease Detection' %}" />
               <div class="position-absolute start-0 top-0 m-4 btn-lg-square rounded-circle">
                 <h4 class="text-white mb-0">02</h4>
               </div>
             </div>
-            <h4 class="mb-3">{% translate "Disease Detection" %}</h4>
+            <h4 class="mb-3">{% translate "Leaf Disease Detection" %}</h4>
             <p class="mb-4">
-              {% translate "Transfer-learning CNN leaf classifier with Grad-CAM infection heatmaps and actionable remedies." %}
+              {% translate "CNN transfer-learning leaf classifier with Grad-CAM infection heatmaps and actionable remedies." %}
             </p>
             <a class="btn btn-primary btn-custom rounded-pill"
                href="{% url 'disease_detection:index' %}">{% translate "Launch Tool" %}</a>
@@ -260,7 +231,7 @@
                 <h4 class="text-white mb-0">05</h4>
               </div>
             </div>
-            <h4 class="mb-3">{% translate "Agri-Chatbot" %}</h4>
+            <h4 class="mb-3">{% translate "Bilingual Agri-Chatbot" %}</h4>
             <p class="mb-4">
               {% translate "English and Malayalam RAG assistant grounded in Kerala crop calendars and Krishi Bhavan schemes." %}
             </p>
@@ -271,5 +242,78 @@
       </div>
     </div>
   </div>
-  <!-- 5 AI Advisory Modules End -->
+  <!-- Services End -->
+  <!-- Features Start -->
+  <div class="container-fluid py-5">
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-xl-9">
+          <div class="row g-5">
+            <div class="col-lg-4">
+              <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.3s">
+                <img class="img-fluid rounded w-100 h-100"
+                     style="object-fit: cover"
+                     src="{% static 'img/feature-1.jpg' %}"
+                     alt="{% translate 'Modern precision farming' %}" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="wow fadeIn" data-wow-delay="0.1s">
+                <h5 class="mb-3">
+                  <i class="fa fa-leaf text-primary me-2"></i>{% translate "Platform Highlights" %}
+                </h5>
+                <h1 class="display-5 mb-5">{% translate "Why Farmers Choose AgriSmart AI" %}</h1>
+              </div>
+              <p class="mb-4 wow fadeIn" data-wow-delay="0.2s">
+                {% translate "Built for real-world field conditions with personalized farmer profiles, live weather auto-fill, persistent prediction logs, and transparent AI diagnostics." %}
+              </p>
+              <div class="row g-4">
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.3s">
+                  <div class="d-flex align-items-center bg-light rounded h-100 p-4">
+                    <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
+                      <i class="fa fa-cloud-sun-rain fs-4"></i>
+                    </div>
+                    <h5 class="lh-base mb-0">{% translate "Live Weather Auto-Fill" %}</h5>
+                  </div>
+                </div>
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.4s">
+                  <div class="d-flex align-items-center bg-light rounded h-100 p-4">
+                    <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
+                      <i class="fa fa-brain fs-4"></i>
+                    </div>
+                    <h5 class="lh-base mb-0">{% translate "SHAP & Grad-CAM XAI" %}</h5>
+                  </div>
+                </div>
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.5s">
+                  <div class="d-flex align-items-center bg-light rounded h-100 p-4">
+                    <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
+                      <i class="fa fa-clipboard-list fs-4"></i>
+                    </div>
+                    <h5 class="lh-base mb-0">{% translate "Farm Activity Tracking" %}</h5>
+                  </div>
+                </div>
+                <div class="col-md-6 wow fadeIn" data-wow-delay="0.6s">
+                  <div class="d-flex align-items-center bg-light rounded h-100 p-4">
+                    <div class="flex-shrink-0 btn-lg-square rounded bg-primary text-dark me-3">
+                      <i class="fa fa-chart-pie fs-4"></i>
+                    </div>
+                    <h5 class="lh-base mb-0">{% translate "Admin Outbreak Analytics" %}</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 d-none d-xl-block">
+          <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.5s">
+            <img class="img-fluid rounded w-100 h-100 mb-n4"
+                 style="object-fit: cover"
+                 src="{% static 'img/feature-2.jpg' %}"
+                 alt="{% translate 'Agricultural field analytics' %}" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Features End -->
 {% endblock content %}
