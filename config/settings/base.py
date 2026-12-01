@@ -330,3 +330,4 @@ SPECTACULAR_SETTINGS = {
 }
 # Your stuff...
 # ------------------------------------------------------------------------------
+OPENWEATHER_API_KEY = env("OPENWEATHER_API_KEY", default="")

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Delete Activity - AgriSmart AI" %}
+{% endblock title %}
+{% block page_heading %}
+  {% translate "Delete Farming Activity" %}
+{% endblock page_heading %}
+{% block content %}
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card border-0 shadow-sm rounded">
+          <div class="card-body p-4 p-md-5 text-center">
+            <i class="fa fa-triangle-exclamation fa-2x text-danger mb-3"></i>
+            <h2 class="h4 mb-2">{% translate "Confirm Deletion" %}</h2>
+            <p class="text-muted mb-4">
+              {% translate "Are you sure you want to delete" %}
+              <strong>{{ object.get_activity_type_display }} — {{ object.crop_name }}</strong>
+              ({{ object.activity_date|date:"Y-m-d" }})?
+            </p>
+            <form method="post">
+              {% csrf_token %}
+              <div class="d-flex justify-content-center gap-2">
+                <button type="submit" class="btn btn-danger rounded-pill px-4">{% translate "Delete" %}</button>
+                <a class="btn btn-outline-secondary rounded-pill px-4"
+                   href="{% url 'dashboard:index' %}">{% translate "Cancel" %}</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

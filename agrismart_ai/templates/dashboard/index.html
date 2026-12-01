@@ -1,93 +1,298 @@
 {% extends "base.html" %}
 
-{% load i18n %}
+{% load crispy_forms_tags i18n %}
 
 {% block title %}
-  {% translate "Dashboard - AgriSmart AI" %}
+  {% translate "Farmer Dashboard - AgriSmart AI" %}
 {% endblock title %}
 {% block page_heading %}
-  {% translate "Command Dashboard" %}
+  {% translate "Farmer Command Dashboard" %}
 {% endblock page_heading %}
 {% block content %}
   <div class="container py-5">
-    <div class="row g-4">
-      <div class="col-12">
-        <div class="card border-0 shadow-sm rounded p-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-              <h2 class="h4 mb-1">
-                <i class="fa fa-gauge-high text-primary me-2"></i>
-                {% translate "Welcome" %}, {{ request.user.name|default:request.user.username }}
-              </h2>
-              <p class="text-muted mb-0">
-                {% translate "Your farm command center with live weather, activity tracking, and AI tool shortcuts is initialized." %}
-              </p>
+    <!-- Top Row: Profile Summary + Live Weather -->
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded h-100">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+              <div>
+                <span class="badge bg-dark text-primary rounded-pill mb-2">{{ request.user.get_role_display }}</span>
+                <h2 class="h4 mb-1">
+                  <i class="fa fa-tractor text-primary me-2"></i>
+                  {% translate "Welcome" %}, {{ request.user.name|default:request.user.username }}
+                </h2>
+                <p class="text-muted small mb-0">
+                  {% translate "Your farm profile powers localized AI crop, soil, and advisory recommendations." %}
+                </p>
+              </div>
+              <a class="btn btn-primary btn-custom rounded-pill btn-sm"
+                 href="{% url 'users:update' %}">
+                <i class="fa fa-pen-to-square me-1"></i>{% translate "Edit Profile" %}
+              </a>
             </div>
-            <a class="btn btn-primary btn-custom rounded-pill"
-               href="{% url 'users:update' %}">{% translate "Update Farm Profile" %}</a>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6 col-md-3">
+                <div class="bg-light rounded p-3 h-100">
+                  <small class="text-muted d-block">{% translate "District" %}</small>
+                  <span class="fw-semibold">{{ farmer_profile.get_district_display|default:_("Not Set") }}</span>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="bg-light rounded p-3 h-100">
+                  <small class="text-muted d-block">{% translate "Soil Type" %}</small>
+                  <span class="fw-semibold">{{ farmer_profile.get_soil_type_display|default:_("Not Set") }}</span>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="bg-light rounded p-3 h-100">
+                  <small class="text-muted d-block">{% translate "Land Area" %}</small>
+                  <span class="fw-semibold">
+                    {% if farmer_profile.land_area_acres is not None %}
+                      {{ farmer_profile.land_area_acres }} {% translate "ac" %}
+                    {% else %}
+                      {% translate "Not Set" %}
+                    {% endif %}
+                  </span>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-3">
+                <div class="bg-light rounded p-3 h-100">
+                  <small class="text-muted d-block">{% translate "Primary Crop" %}</small>
+                  <span class="fw-semibold">{{ farmer_profile.primary_crop|default:_("Not Set") }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-4">
-        <div class="bg-light rounded p-4 h-100">
-          <h5 class="mb-2">
-            <i class="fa fa-wheat-awn text-primary me-2"></i>{% translate "Crop Recommendation" %}
-          </h5>
-          <p class="small text-muted mb-3">
-            {% translate "Get SHAP-explained crop recommendations from soil NPK and climate metrics." %}
-          </p>
-          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
-             href="{% url 'crop_recommendation:index' %}">{% translate "Open Module" %}</a>
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded h-100 bg-dark text-light">
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 text-white mb-0">
+                  <i class="fa fa-cloud-sun-rain text-primary me-2"></i>{{ weather.district_name }} {% translate "Weather" %}
+                </h3>
+                {% if weather.is_live %}
+                  <span class="badge bg-success rounded-pill">{% translate "Live" %}</span>
+                {% else %}
+                  <span class="badge bg-secondary rounded-pill">{% translate "Regional Avg" %}</span>
+                {% endif %}
+              </div>
+              <div class="row g-3 text-center mb-3">
+                <div class="col-4">
+                  <div class="p-2 rounded border border-secondary">
+                    <div class="fs-4 fw-bold text-primary">{{ weather.temperature_c }}°C</div>
+                    <small class="text-light">{% translate "Temp" %}</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-2 rounded border border-secondary">
+                    <div class="fs-4 fw-bold text-primary">{{ weather.humidity }}%</div>
+                    <small class="text-light">{% translate "Humidity" %}</small>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="p-2 rounded border border-secondary">
+                    <div class="fs-4 fw-bold text-primary">{{ weather.rainfall_mm }}mm</div>
+                    <small class="text-light">{{ weather.condition }}</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="small text-light mb-0">
+              <i class="fa fa-circle-info text-primary me-1"></i>{{ weather.advisory }}
+            </p>
+          </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-4">
-        <div class="bg-light rounded p-4 h-100">
-          <h5 class="mb-2">
-            <i class="fa fa-microscope text-primary me-2"></i>{% translate "Disease Detection" %}
-          </h5>
-          <p class="small text-muted mb-3">
-            {% translate "Upload leaf photos for CNN classification with Grad-CAM heatmap overlays." %}
-          </p>
-          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
-             href="{% url 'disease_detection:index' %}">{% translate "Open Module" %}</a>
+    </div>
+    <!-- Quick-Launch Cards to 5 AI Modules -->
+    <div class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="h4 mb-0">
+          <i class="fa fa-microchip text-primary me-2"></i>{% translate "AI Advisory Modules" %}
+        </h3>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl">
+          <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <i class="fa fa-wheat-awn fa-2x text-primary mb-2"></i>
+              <h5 class="h6 fw-bold">{% translate "Crop Recommendation" %}</h5>
+              <p class="small text-muted mb-3">{% translate "SHAP-explained crop predictor from NPK & weather." %}</p>
+            </div>
+            <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+               href="{% url 'crop_recommendation:index' %}">{% translate "Open" %}</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl">
+          <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <i class="fa fa-microscope fa-2x text-primary mb-2"></i>
+              <h5 class="h6 fw-bold">{% translate "Disease Detection" %}</h5>
+              <p class="small text-muted mb-3">{% translate "CNN leaf diagnosis with Grad-CAM heatmap." %}</p>
+            </div>
+            <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+               href="{% url 'disease_detection:index' %}">{% translate "Open" %}</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl">
+          <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <i class="fa fa-flask fa-2x text-primary mb-2"></i>
+              <h5 class="h6 fw-bold">{% translate "Fertilizer Advisor" %}</h5>
+              <p class="small text-muted mb-3">{% translate "NPK deficiency & dosage advisor." %}</p>
+            </div>
+            <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+               href="{% url 'fertilizer:index' %}">{% translate "Open" %}</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl">
+          <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <i class="fa fa-chart-line fa-2x text-primary mb-2"></i>
+              <h5 class="h6 fw-bold">{% translate "Yield Prediction" %}</h5>
+              <p class="small text-muted mb-3">{% translate "Seasonal harvest & yield estimator." %}</p>
+            </div>
+            <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+               href="{% url 'yield_prediction:index' %}">{% translate "Open" %}</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl">
+          <div class="bg-light rounded p-4 h-100 d-flex flex-column justify-content-between">
+            <div>
+              <i class="fa fa-comments fa-2x text-primary mb-2"></i>
+              <h5 class="h6 fw-bold">{% translate "AI Chatbot" %}</h5>
+              <p class="small text-muted mb-3">{% translate "English & Malayalam RAG agri-assistant." %}</p>
+            </div>
+            <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+               href="{% url 'chatbot:index' %}">{% translate "Open" %}</a>
+          </div>
         </div>
       </div>
-      <div class="col-md-6 col-lg-4">
-        <div class="bg-light rounded p-4 h-100">
-          <h5 class="mb-2">
-            <i class="fa fa-flask text-primary me-2"></i>{% translate "Fertilizer Advisor" %}
-          </h5>
-          <p class="small text-muted mb-3">
-            {% translate "Diagnose nutrient gaps and obtain balanced fertilizer schedules." %}
-          </p>
-          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
-             href="{% url 'fertilizer:index' %}">{% translate "Open Module" %}</a>
+    </div>
+    <!-- Recent Farming Activities -->
+    <div class="card border-0 shadow-sm rounded">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h3 class="h4 mb-1">
+              <i class="fa fa-clipboard-list text-primary me-2"></i>{% translate "Farming Activity Log" %}
+            </h3>
+            <p class="text-muted small mb-0">
+              {% translate "Logged Operations:" %} <strong>{{ total_activities }}</strong> |
+              {% translate "Total Recorded Cost:" %} <strong>₹{{ total_cost_inr }}</strong>
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button"
+                    class="btn btn-primary btn-custom rounded-pill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addActivityModal">
+              <i class="fa fa-plus me-1"></i>{% translate "Log Activity" %}
+            </button>
+            <a class="btn btn-outline-dark rounded-pill"
+               href="{% url 'dashboard:activity-create' %}">{% translate "Full Form" %}</a>
+          </div>
         </div>
-      </div>
-      <div class="col-md-6 col-lg-6">
-        <div class="bg-light rounded p-4 h-100">
-          <h5 class="mb-2">
-            <i class="fa fa-chart-line text-primary me-2"></i>{% translate "Yield Prediction" %}
-          </h5>
-          <p class="small text-muted mb-3">
-            {% translate "Forecast seasonal harvest output by crop, district, acreage, and rainfall." %}
-          </p>
-          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
-             href="{% url 'yield_prediction:index' %}">{% translate "Open Module" %}</a>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-6">
-        <div class="bg-light rounded p-4 h-100">
-          <h5 class="mb-2">
-            <i class="fa fa-comments text-primary me-2"></i>{% translate "Bilingual Agri-Chatbot" %}
-          </h5>
-          <p class="small text-muted mb-3">
-            {% translate "Ask agronomic questions in English or Malayalam grounded in verified farm guides." %}
-          </p>
-          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
-             href="{% url 'chatbot:index' %}">{% translate "Open Module" %}</a>
-        </div>
+        {% if recent_activities %}
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>{% translate "Date" %}</th>
+                  <th>{% translate "Crop" %}</th>
+                  <th>{% translate "Activity" %}</th>
+                  <th>{% translate "Quantity / Dosage" %}</th>
+                  <th>{% translate "Cost (INR)" %}</th>
+                  <th>{% translate "Notes" %}</th>
+                  <th class="text-end">{% translate "Actions" %}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for activity in recent_activities %}
+                  <tr>
+                    <td class="text-nowrap">{{ activity.activity_date|date:"Y-m-d" }}</td>
+                    <td class="fw-semibold">{{ activity.crop_name }}</td>
+                    <td>
+                      <span class="badge bg-light text-dark border">{{ activity.get_activity_type_display }}</span>
+                    </td>
+                    <td>{{ activity.quantity_notes|default:"—" }}</td>
+                    <td>
+                      {% if activity.cost_inr is not None %}
+                        ₹{{ activity.cost_inr }}
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="small text-muted">{{ activity.notes|truncatechars:50|default:"—" }}</td>
+                    <td class="text-end text-nowrap">
+                      <a class="btn btn-sm btn-outline-primary rounded-pill me-1"
+                         href="{% url 'dashboard:activity-update' activity.pk %}"
+                         title="{% translate 'Edit' %}">
+                        <i class="fa fa-pen"></i>
+                      </a>
+                      <a class="btn btn-sm btn-outline-danger rounded-pill"
+                         href="{% url 'dashboard:activity-delete' activity.pk %}"
+                         title="{% translate 'Delete' %}">
+                        <i class="fa fa-trash"></i>
+                      </a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-center py-4 bg-light rounded">
+            <i class="fa fa-seedling fa-2x text-primary mb-2"></i>
+            <p class="mb-2 fw-semibold">{% translate "No farming activities recorded yet." %}</p>
+            <p class="small text-muted mb-3">
+              {% translate "Start tracking planting, irrigation, fertilizer applications, and harvests." %}
+            </p>
+            <button type="button"
+                    class="btn btn-sm btn-primary btn-custom rounded-pill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addActivityModal">{% translate "Log First Activity" %}</button>
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>
 {% endblock content %}
+{% block modal %}
+  <div class="modal fade"
+       id="addActivityModal"
+       tabindex="-1"
+       aria-labelledby="addActivityModalLabel"
+       aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title text-white" id="addActivityModalLabel">
+            <i class="fa fa-plus-circle text-primary me-2"></i>{% translate "Log Farming Activity" %}
+          </h5>
+          <button type="button"
+                  class="btn-close btn-close-white"
+                  data-bs-dismiss="modal"
+                  aria-label="{% translate 'Close' %}"></button>
+        </div>
+        <form method="post" action="{% url 'dashboard:activity-create' %}">
+          <div class="modal-body p-4">
+            {% csrf_token %}
+            {% crispy activity_form %}
+          </div>
+          <div class="modal-footer">
+            <button type="button"
+                    class="btn btn-outline-secondary rounded-pill"
+                    data-bs-dismiss="modal">{% translate "Cancel" %}</button>
+            <button type="submit"
+                    class="btn btn-primary btn-custom rounded-pill">{% translate "Save Activity" %}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock modal %}
