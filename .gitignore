@@ -269,6 +269,8 @@ dump.rdb
 
 ### Project template
 agrismart_ai/media/
+_template_src/
+!agrismart_ai/static/lib/
 
 .pytest_cache/
 .ipython/

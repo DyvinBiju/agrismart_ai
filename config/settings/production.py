@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, F405
 from .base import *  # noqa: F403
 from .base import DATABASES
 from .base import INSTALLED_APPS

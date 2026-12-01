@@ -1,3 +1,132 @@
 {% extends "base.html" %}
 
+{% load static i18n %}
 
+{% block title %}
+  {% translate "About - AgriSmart AI" %}
+{% endblock title %}
+{% block header_banner %}
+  <div class="page-header position-relative">
+    <img class="w-100"
+         src="{% static 'img/carousel-1.jpg' %}"
+         alt="{% translate 'About AgriSmart AI' %}" />
+    <div class="page-header-caption">
+      <div class="row h-100 align-items-center justify-content-center">
+        <div class="col-10 col-md-8 text-center">
+          <h1 class="display-1 text-white animated slideInDown mb-4">{% translate "About" %}</h1>
+          <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+              <li class="breadcrumb-item">
+                <a href="{% url 'home' %}">{% translate "Home" %}</a>
+              </li>
+              <li class="breadcrumb-item text-white active" aria-current="page">{% translate "About" %}</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock header_banner %}
+{% block content %}
+  <!-- Project Overview Start -->
+  <div class="container-fluid py-5">
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-xl-9">
+          <div class="wow fadeIn" data-wow-delay="0.1s">
+            <h5 class="mb-3">
+              <i class="fa fa-leaf text-primary me-2"></i>{% translate "Project Overview" %}
+            </h5>
+            <h1 class="display-5 mb-5">{% translate "End-to-End Precision Agriculture Intelligence" %}</h1>
+          </div>
+          <div class="row g-5">
+            <div class="col-lg-4">
+              <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.1s">
+                <img class="img-fluid rounded w-100 h-100"
+                     style="object-fit: cover"
+                     src="{% static 'img/about-1.jpg' %}"
+                     alt="{% translate 'Agricultural field study' %}" />
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <h4 class="lh-base mb-4 wow fadeIn" data-wow-delay="0.1s">
+                {% translate "An MCA Final-Year Capstone Platform built with Django, Machine Learning, Deep Learning, and RAG NLP." %}
+              </h4>
+              <p class="mb-4 wow fadeIn" data-wow-delay="0.2s">
+                {% translate "AgriSmart AI bridges the gap between advanced agricultural data science and everyday farming decisions. Designed around Kerala's diverse agro-climatic districts and soil profiles, every module delivers clear, explainable recommendations backed by persistent farm records." %}
+              </p>
+              <div class="about-items-2 bg-light rounded">
+                <div class="row g-0">
+                  <div class="col-md-6 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="h-100 p-4 border-end border-bottom">
+                      <i class="fa fa-cubes fa-2x text-primary mb-3"></i>
+                      <h5>{% translate "Modular Django Architecture" %}</h5>
+                      <span>{% translate "Seven cohesive apps covering user profiles, command dashboard, ML predictors, CNN vision, and RAG chat." %}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-6 wow fadeIn" data-wow-delay="0.4s">
+                    <div class="h-100 p-4">
+                      <i class="fa fa-shield-halved fa-2x text-primary mb-3"></i>
+                      <h5>{% translate "Production Engineering" %}</h5>
+                      <span>{% translate "PostgreSQL persistence, Docker Compose workflow, Django REST Framework APIs, and strict CI verification." %}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 d-none d-xl-block">
+          <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.3s">
+            <img class="img-fluid rounded w-100 h-100"
+                 style="object-fit: cover"
+                 src="{% static 'img/about-2.jpg' %}"
+                 alt="{% translate 'Sustainable crop growth' %}" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Project Overview End -->
+  <!-- Objectives & Architecture Start -->
+  <div class="container-fluid bg-light py-5">
+    <div class="container py-5">
+      <div class="section-title wow fadeIn" data-wow-delay="0.1s">
+        <h5 class="mb-3">
+          <i class="fa fa-diagram-project text-primary me-2"></i>{% translate "Architecture & Objectives" %}
+        </h5>
+        <h1 class="display-5 mb-5">{% translate "Core System Objectives" %}</h1>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white rounded p-4 h-100 shadow-sm">
+            <i class="fa fa-user-check fa-2x text-primary mb-3"></i>
+            <h5>{% translate "Localized Farmer Profiles" %}</h5>
+            <p class="mb-0">
+              {% translate "Role-based accounts capturing Kerala district, soil classification, land acreage, and primary crop context." %}
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white rounded p-4 h-100 shadow-sm">
+            <i class="fa fa-magnifying-glass-chart fa-2x text-primary mb-3"></i>
+            <h5>{% translate "Transparent Explainable AI" %}</h5>
+            <p class="mb-0">
+              {% translate "SHAP feature impact charts for tabular predictions and Grad-CAM heatmaps for leaf pathology diagnosis." %}
+            </p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="bg-white rounded p-4 h-100 shadow-sm">
+            <i class="fa fa-comments fa-2x text-primary mb-3"></i>
+            <h5>{% translate "Bilingual Knowledge Access" %}</h5>
+            <p class="mb-0">
+              {% translate "Retrieval-Augmented Generation in English and Malayalam grounded in verified agronomic practices." %}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Objectives & Architecture End -->
+{% endblock content %}

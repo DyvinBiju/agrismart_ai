@@ -1,5 +1,6 @@
 # ruff: noqa: ERA001, E501
 """Base settings to build other settings files upon."""
+
 import os
 from pathlib import Path
 
@@ -99,6 +100,12 @@ THIRD_PARTY_APPS = [
 
 LOCAL_APPS = [
     "agrismart_ai.users",
+    "agrismart_ai.dashboard",
+    "agrismart_ai.crop_recommendation",
+    "agrismart_ai.disease_detection",
+    "agrismart_ai.fertilizer",
+    "agrismart_ai.yield_prediction",
+    "agrismart_ai.chatbot",
     # Your stuff: custom apps go here
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps

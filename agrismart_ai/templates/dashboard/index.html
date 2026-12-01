@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Dashboard - AgriSmart AI" %}
+{% endblock title %}
+{% block page_heading %}
+  {% translate "Command Dashboard" %}
+{% endblock page_heading %}
+{% block content %}
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm rounded p-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h2 class="h4 mb-1">
+                <i class="fa fa-gauge-high text-primary me-2"></i>
+                {% translate "Welcome" %}, {{ request.user.name|default:request.user.username }}
+              </h2>
+              <p class="text-muted mb-0">
+                {% translate "Your farm command center with live weather, activity tracking, and AI tool shortcuts is initialized." %}
+              </p>
+            </div>
+            <a class="btn btn-primary btn-custom rounded-pill"
+               href="{% url 'users:update' %}">{% translate "Update Farm Profile" %}</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-light rounded p-4 h-100">
+          <h5 class="mb-2">
+            <i class="fa fa-wheat-awn text-primary me-2"></i>{% translate "Crop Recommendation" %}
+          </h5>
+          <p class="small text-muted mb-3">
+            {% translate "Get SHAP-explained crop recommendations from soil NPK and climate metrics." %}
+          </p>
+          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+             href="{% url 'crop_recommendation:index' %}">{% translate "Open Module" %}</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-light rounded p-4 h-100">
+          <h5 class="mb-2">
+            <i class="fa fa-microscope text-primary me-2"></i>{% translate "Disease Detection" %}
+          </h5>
+          <p class="small text-muted mb-3">
+            {% translate "Upload leaf photos for CNN classification with Grad-CAM heatmap overlays." %}
+          </p>
+          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+             href="{% url 'disease_detection:index' %}">{% translate "Open Module" %}</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="bg-light rounded p-4 h-100">
+          <h5 class="mb-2">
+            <i class="fa fa-flask text-primary me-2"></i>{% translate "Fertilizer Advisor" %}
+          </h5>
+          <p class="small text-muted mb-3">
+            {% translate "Diagnose nutrient gaps and obtain balanced fertilizer schedules." %}
+          </p>
+          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+             href="{% url 'fertilizer:index' %}">{% translate "Open Module" %}</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6">
+        <div class="bg-light rounded p-4 h-100">
+          <h5 class="mb-2">
+            <i class="fa fa-chart-line text-primary me-2"></i>{% translate "Yield Prediction" %}
+          </h5>
+          <p class="small text-muted mb-3">
+            {% translate "Forecast seasonal harvest output by crop, district, acreage, and rainfall." %}
+          </p>
+          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+             href="{% url 'yield_prediction:index' %}">{% translate "Open Module" %}</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-6">
+        <div class="bg-light rounded p-4 h-100">
+          <h5 class="mb-2">
+            <i class="fa fa-comments text-primary me-2"></i>{% translate "Bilingual Agri-Chatbot" %}
+          </h5>
+          <p class="small text-muted mb-3">
+            {% translate "Ask agronomic questions in English or Malayalam grounded in verified farm guides." %}
+          </p>
+          <a class="btn btn-sm btn-primary btn-custom rounded-pill"
+             href="{% url 'chatbot:index' %}">{% translate "Open Module" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

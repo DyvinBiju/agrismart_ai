@@ -21,8 +21,31 @@ urlpatterns = [
     # User management
     path("users/", include("agrismart_ai.users.urls", namespace="users")),
     path("accounts/", include("allauth.urls")),
-    # Your stuff: custom urls includes go here
-    # ...
+    # Domain modules
+    path("dashboard/", include("agrismart_ai.dashboard.urls", namespace="dashboard")),
+    path(
+        "crop-recommendation/",
+        include(
+            "agrismart_ai.crop_recommendation.urls",
+            namespace="crop_recommendation",
+        ),
+    ),
+    path(
+        "disease-detection/",
+        include(
+            "agrismart_ai.disease_detection.urls",
+            namespace="disease_detection",
+        ),
+    ),
+    path(
+        "fertilizer/",
+        include("agrismart_ai.fertilizer.urls", namespace="fertilizer"),
+    ),
+    path(
+        "yield-prediction/",
+        include("agrismart_ai.yield_prediction.urls", namespace="yield_prediction"),
+    ),
+    path("chatbot/", include("agrismart_ai.chatbot.urls", namespace="chatbot")),
     # Media files
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
 ]

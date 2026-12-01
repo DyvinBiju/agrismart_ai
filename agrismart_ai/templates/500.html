@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Server Error{% endblock title %}
+{% block title %}
+  Server Error
+{% endblock title %}
+{% block page_heading %}
+  Server Error (500)
+{% endblock page_heading %}
 {% block content %}
-  <h1>Ooops!!! 500</h1>
-  <h3>Looks like something went wrong!</h3>
-  <p>
-    We track these errors automatically, but if the problem persists feel free to contact us. In the meantime, try refreshing.
-  </p>
+  <div class="container py-5">
+    <h1>Ooops!!! 500</h1>
+    <h3>Looks like something went wrong!</h3>
+    <p>
+      We track these errors automatically, but if the problem persists feel free to contact us. In the meantime, try refreshing.
+    </p>
+  </div>
 {% endblock content %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Fertilizer Advisor - AgriSmart AI" %}
+{% endblock title %}
+{% block page_heading %}
+  {% translate "Fertilizer Advisor" %}
+{% endblock page_heading %}
+{% block content %}
+  <div class="container py-5">
+    <div class="card border-0 shadow-sm rounded p-4 p-md-5">
+      <div class="d-flex align-items-center mb-3">
+        <div class="btn-lg-square rounded-circle bg-primary text-dark me-3">
+          <i class="fa fa-flask fs-4"></i>
+        </div>
+        <div>
+          <h2 class="h4 mb-1">{% translate "Hybrid NPK & Soil Nutrient Advisor" %}</h2>
+          <p class="text-muted small mb-0">
+            {% translate "Combines machine learning classification with agronomic deficiency rules." %}
+          </p>
+        </div>
+      </div>
+      <p class="mb-4">
+        {% translate "Evaluate current soil Nitrogen, Phosphorus, Potassium, moisture, and soil type against target crop demands to receive balanced fertilizer formulations." %}
+      </p>
+      <a class="btn btn-outline-dark rounded-pill"
+         href="{% url 'dashboard:index' %}">{% translate "Back to Dashboard" %}</a>
+    </div>
+  </div>
+{% endblock content %}

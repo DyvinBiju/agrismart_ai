@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from decimal import Decimal
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 
@@ -15,12 +16,14 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from agrismart_ai.users.forms import UserAdminChangeForm
+from agrismart_ai.users.models import FarmerProfile
 from agrismart_ai.users.tests.factories import UserFactory
 from agrismart_ai.users.views import UserRedirectView
 from agrismart_ai.users.views import UserUpdateView
 from agrismart_ai.users.views import user_detail_view
 
 if TYPE_CHECKING:
+    from django.test import Client
     from django.test import RequestFactory
 
     from agrismart_ai.users.models import User
@@ -76,6 +79,33 @@ class TestUserUpdateView:
 
         messages_sent = [m.message for m in messages.get_messages(request)]
         assert messages_sent == [_("Information successfully updated")]
+
+    def test_update_farmer_profile_via_post(self, user: User, client: Client):
+        client.force_login(user)
+        response = client.post(
+            reverse("users:update"),
+            data={
+                "name": "Rajan Nair",
+                "phone": "+91 9876543210",
+                "district": FarmerProfile.District.PALAKKAD,
+                "land_area_acres": "5.75",
+                "soil_type": FarmerProfile.SoilType.BLACK,
+                "primary_crop": "Paddy",
+            },
+        )
+        assert response.status_code == HTTPStatus.FOUND
+        assert response["Location"] == reverse(
+            "users:detail",
+            kwargs={"username": user.username},
+        )
+
+        user.refresh_from_db()
+        user.farmer_profile.refresh_from_db()
+        assert user.name == "Rajan Nair"
+        assert user.farmer_profile.district == FarmerProfile.District.PALAKKAD
+        assert user.farmer_profile.land_area_acres == Decimal("5.75")
+        assert user.farmer_profile.soil_type == FarmerProfile.SoilType.BLACK
+        assert user.farmer_profile.primary_crop == "Paddy"
 
 
 class TestUserRedirectView:

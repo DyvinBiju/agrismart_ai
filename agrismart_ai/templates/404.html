@@ -1,13 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}Page not found{% endblock title %}
+{% block title %}
+  Page not found
+{% endblock title %}
+{% block page_heading %}
+  Page Not Found (404)
+{% endblock page_heading %}
 {% block content %}
-  <h1>Page not found</h1>
-  <p>
-    {% if exception %}
-      {{ exception }}
-    {% else %}
-      This is not the page you were looking for.
-    {% endif %}
-  </p>
+  <div class="container py-5 text-center">
+    <h1 class="display-4 mb-3">404</h1>
+    <p class="lead mb-4">
+      {% if exception %}
+        {{ exception }}
+      {% else %}
+        This is not the page you were looking for.
+      {% endif %}
+    </p>
+    <a class="btn btn-primary btn-custom rounded-pill"
+       href="{% url 'home' %}">Back to Home</a>
+  </div>
 {% endblock content %}

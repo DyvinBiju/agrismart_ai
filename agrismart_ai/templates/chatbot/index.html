@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Agri-Chatbot - AgriSmart AI" %}
+{% endblock title %}
+{% block page_heading %}
+  {% translate "Bilingual Agri-Chatbot" %}
+{% endblock page_heading %}
+{% block content %}
+  <div class="container py-5">
+    <div class="card border-0 shadow-sm rounded p-4 p-md-5">
+      <div class="d-flex align-items-center mb-3">
+        <div class="btn-lg-square rounded-circle bg-primary text-dark me-3">
+          <i class="fa fa-comments fs-4"></i>
+        </div>
+        <div>
+          <h2 class="h4 mb-1">{% translate "English & Malayalam RAG Assistant" %}</h2>
+          <p class="text-muted small mb-0">
+            {% translate "Grounded in Kerala crop calendars, pest guides, and Krishi Bhavan schemes." %}
+          </p>
+        </div>
+      </div>
+      <p class="mb-4">
+        {% translate "Ask farming questions in English or Malayalam with full awareness of your farmer profile and persistent conversation history." %}
+      </p>
+      <a class="btn btn-outline-dark rounded-pill"
+         href="{% url 'dashboard:index' %}">{% translate "Back to Dashboard" %}</a>
+    </div>
+  </div>
+{% endblock content %}

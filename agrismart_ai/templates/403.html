@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Forbidden (403){% endblock title %}
+{% block title %}
+  Forbidden (403)
+{% endblock title %}
+{% block page_heading %}
+  Forbidden (403)
+{% endblock page_heading %}
 {% block content %}
-  <h1>Forbidden (403)</h1>
-  <p>
-    {% if exception %}
-      {{ exception }}
-    {% else %}
-      You're not allowed to access this page.
-    {% endif %}
-  </p>
+  <div class="container py-5">
+    <h1>Forbidden (403)</h1>
+    <p>
+      {% if exception %}
+        {{ exception }}
+      {% else %}
+        You're not allowed to access this page.
+      {% endif %}
+    </p>
+  </div>
 {% endblock content %}

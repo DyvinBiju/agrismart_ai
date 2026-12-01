@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% translate "Sign Out - AgriSmart AI" %}
+{% endblock title %}
+{% block page_heading %}
+  {% translate "Sign Out" %}
+{% endblock page_heading %}
+{% block content %}
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm rounded">
+          <div class="card-body p-4 p-md-5 text-center">
+            <i class="fa fa-right-from-bracket fa-2x text-primary mb-3"></i>
+            <h2 class="h4 mb-3">{% translate "Sign Out" %}</h2>
+            <p class="text-muted mb-4">{% translate "Are you sure you want to sign out of AgriSmart AI?" %}</p>
+            <form method="post" action="{% url 'account_logout' %}">
+              {% csrf_token %}
+              {% if redirect_field_value %}
+                <input type="hidden"
+                       name="{{ redirect_field_name }}"
+                       value="{{ redirect_field_value }}" />
+              {% endif %}
+              <div class="d-flex justify-content-center gap-2">
+                <button class="btn btn-primary btn-custom rounded-pill"
+                        type="submit">{% translate "Sign Out" %}</button>
+                <a class="btn btn-outline-secondary btn-custom rounded-pill"
+                   href="{% url 'home' %}">{% translate "Cancel" %}</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}
